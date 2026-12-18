@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhavya | Product Owner at Oracle Health</title>
+  <meta name="description" content="Bhavya is a Product Owner at Oracle Health. Explore her clinical charting work at Oracle and interactive case studies on healthcare AI, discovery and automation.">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="portrait.png" as="image">
+  <link rel="preload" href="welcome.png" as="image" media="(prefers-reduced-motion: no-preference)">
+  <script>
+    try {
+      if (localStorage.getItem('bhavya-theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch { /* Keep the default when storage is unavailable. */ }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="logo" href="#home"><span data-name>Bhavya</span><span data-initial aria-hidden="true">B</span></a>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#career">Career</a></nav>
+    <div class="utilities">
+      <button id="theme" aria-label="Switch to light theme"><svg class="icon"><use href="#sun"/></svg></button>
+      <button class="pill contact">Let’s talk <svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="greeting">
+      <div class="intro">
+        <div class="kicker">Product Owner <b>×</b> Healthcare AI</div>
+        <h1 id="greeting">Hi, I’m <span data-name>Bhavya</span></h1>
+        <p id="intro"></p>
+        <a class="pill pink" href="#work">View my work <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <div class="stage">
+        <div class="art">
+          <button id="avatar" aria-label="Wink. Use left and right arrows to turn the portrait.">
+            <img src="portrait.png" width="672" height="672" alt="Illustration of Bhavya wearing blush headphones behind a rose-gold MacBook" draggable="false">
+            <canvas width="672" height="672" aria-hidden="true"></canvas>
+          </button>
+        </div>
+      </div>
+      <aside aria-labelledby="desk-label">
+        <h2 id="desk-label"><span aria-hidden="true">✳</span> How I think</h2>
+        <div id="shortcuts"></div>
+      </aside>
+    </section>
+    <ul class="impact wrap" aria-label="Career highlights"></ul>
+    <section id="about" class="wrap" aria-labelledby="about-title">
+      <div><h2 id="about-title">About <em>me</em></h2><span id="location"></span>
+        <div class="social"><a href="https://www.linkedin.com/in/bhavya-ke/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/Bhavya-K1" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+          <a href="Bhavya-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div id="bio"></div>
+    </section>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Selected <em>work</em></h2>
+        <h3 class="work-group">Oracle projects</h3>
+        <div id="company-projects"></div>
+        <h3 class="work-group">Capstone &amp; personal projects</h3>
+        <div id="projects"></div>
+      </div>
+    </section>
+    <section id="career" class="wrap" aria-labelledby="career-title">
+      <h2 id="career-title">My <em>career</em></h2>
+      <ol id="timeline" aria-label="Career history, most recent first"></ol>
+    </section>
+  </main>
+  <footer><div class="wrap"><button class="contact">Let’s talk <svg class="icon"><use href="#arrow"/></svg></button>
+    <div class="social"><a href="https://www.linkedin.com/in/bhavya-ke/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/Bhavya-K1" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+          <a href="Bhavya-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+    </div>
+    <a href="#home">Back to top ↑</a></div></footer>
+  <dialog aria-labelledby="dialog-title">
+    <button id="close" aria-label="Close dialog">×</button>
+    <article></article>
+  </dialog>
+  <noscript>Please enable JavaScript to see the interactive portrait and case studies.</noscript>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="welcome.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>

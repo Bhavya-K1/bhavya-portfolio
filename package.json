@@ -1,0 +1,13 @@
+{
+  "name": "bhavya-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bhavya’s healthcare product portfolio with interactive case studies and an animated portrait",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/standalone.mjs",
+    "test": "node tools/test.cjs",
+    "render": "node tools/bake.mjs && node tools/wave.mjs && node tools/demo.mjs",
+    "check": "npm run build && npm test"
+  }
+}

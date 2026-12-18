@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio editor</title>
+<style>
+*{box-sizing:border-box}body{max-width:800px;margin:0 auto;background:#fcf9f2;padding:0 5% 90px;font:16px/1.5 system-ui;color:#241d21}
+header{position:sticky;top:0;background:#fcf9f2;padding:14px 0;border-bottom:1px solid #d8d1c8}
+button,a{display:inline-block;background:#241d21;color:white;padding:10px 14px;border:0;border-radius:24px;cursor:pointer;text-decoration:none;font:inherit;margin:3px}
+button:hover,a:hover{background:#b83a14}h1{font:italic 44px Georgia;color:#bb421d}label{display:block;font-weight:600;margin:16px 0}
+textarea,input,select{display:block;font:normal 16px/1.5 system-ui;width:100%;border:1px solid #c7c0b7;padding:10px;border-radius:10px;resize:vertical}
+details{border-top:1px solid #ddd;padding:18px 0}summary{font-weight:bold;font-size:20px;cursor:pointer}
+output{display:block;font-size:14px}#save{background:#b83a14}
+</style>
+<header><button id="save">Save content.js</button><a href="docs/index.html" target="_blank">Open portfolio ↗</a><output role="status" id="status"></output></header>
+<h1>Portfolio editor</h1>
+<p>Save over <b>docs/content.js</b> in this project. If your browser downloads a copy, replace that file with the download. Refresh the portfolio to see your changes.</p>
+<main></main>
+<script src="docs/content.js"></script>
+<script>
+const main=document.querySelector('main'), message=document.querySelector('#status');
+function element(parent,tag,text=''){
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
+}
+function field(parent,title,obj,key,rows=0){
+ const label=element(parent,'label',title);
+ const input=element(label,rows?'textarea':key==='art'?'select':'input');
+ if(key==='art')for(const name of ['voice','star','cursor']) element(input,'option',name);
+ if(rows)input.rows=rows;
+ const list=Array.isArray(obj[key]);
+ input.value=list?obj[key].join('\n'):obj[key]??'';
+ input.oninput=()=>{
+   obj[key]=list?input.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):input.value;
+   message.textContent='Unsaved changes';
+ };
+}
+function render(){
+ main.replaceChildren();
+ for(const [key,label] of Object.entries({name:'Name',location:'Location',email:'Contact email',intro:'Introduction'}))field(main,label,profile,key,key==='intro'?4:0);
+ for(const stat of profile.impact){
+   const row=document.createElement('div');main.append(row)
+   field(row,'Result',stat,'value');field(row,'What changed',stat,'label')
+ }
+ const bio={text:profile.about.join('\n\n')};
+ field(main,'About me · separate paragraphs with blank lines',bio,'text',10);
+ main.lastChild.lastChild.addEventListener('input',()=>{profile.about=bio.text.split(/\n\s*\n/).filter(Boolean)});
+ element(main,'h2','How I think');
+ profile.thinking.forEach(idea=>{
+   const group=element(main,'details');
+   element(group,'summary',idea.title);
+   field(group,'Title',idea,'title');
+   field(group,'Question',idea,'question');
+   field(group,'Example',idea,'example',5);
+ });
+ element(main,'h2','Oracle projects');
+ for (const project of profile.companyProjects) {
+   const panel=element(main,'details');
+   element(panel,'summary',project.name);
+   field(panel,'Project name',project,'name');
+   field(panel,'Dates',project,'period');
+   field(panel,'Summary',project,'summary',2);
+   field(panel,'Project overview',project,'detail',4);
+   field(panel,'My contribution · one bullet per line',project,'contributions',9);
+   field(panel,'Key skills · one per line',project,'skills',6);
+ }
+ element(main,'h2','Capstone and personal projects');
+ profile.projects.forEach((p,i)=>{
+  const section=element(main,'details');
+  element(section,'summary',p.name||'New project');
+  for(const [key,label] of Object.entries({name:'Project name',type:'Category',stage:'Stage',period:'Dates (optional)',art:'Illustration',brief:'Card description',problem:'Problem',question:'Interactive question',decision:'My approach',measure:'What I’d measure'})){
+   field(section,label,p,key,['brief','problem','decision','measure'].includes(key)?4:0);
+  }
+  p.options.forEach((o,j)=>{field(section,'Choice '+(j+1),o,0);field(section,'Explanation',o,1,4)});
+  if ('discovery' in p) field(section,'Interview findings',p,'discovery',5);
+  for (const part of p.sections || []) {
+    field(section,'Section title',part,0);
+    field(section,'Section text',part,1,5);
+  }
+  field(section,'Key skills · one per line',p,'skills',5);
+  element(section,'button','Remove project').onclick=()=>{
+    if(confirm('Remove this project from the draft?')){profile.projects.splice(i,1);render();message.textContent='Unsaved changes'}
+  };
+ });
+ element(main,'button','Add project').onclick=()=>{
+   profile.projects.push({name:'',type:'',stage:'Product concept',art:'voice',brief:'',problem:'',question:'',options:[['',''],['','']],decision:'',measure:'',skills:[]});
+   render();const panel=main.querySelectorAll('details')[profile.thinking.length+profile.companyProjects.length+profile.projects.length-1];panel.open=true;panel.querySelector('input').focus();message.textContent='Unsaved changes';
+ };
+ element(main,'h2','Career · most recent first');
+ profile.career.forEach((job,i)=>{
+   const section=element(main,'details');
+   element(section,'summary',[job.role,job.company].filter(Boolean).join(' · ')||'New role');
+   for(const [key,label] of Object.entries({role:'Role',company:'Employer',period:'Dates',summary:'What I worked on'})){
+     field(section,label,job,key,key==='summary'?4:0);
+   }
+   element(section,'button','Remove role').onclick=()=>{
+     if(confirm('Remove this role from the draft?')){profile.career.splice(i,1);render();message.textContent='Unsaved changes'}
+   };
+ });
+ element(main,'button','Add current role').onclick=()=>{
+   profile.career.unshift({role:'',company:'',period:'',summary:''});
+   render();
+   const panel=main.querySelectorAll('details')[profile.thinking.length+profile.companyProjects.length+profile.projects.length];
+   panel.open=true;panel.querySelector('input').focus();message.textContent='Unsaved changes';
+ };
+}
+render();
+document.querySelector('#save').onclick=async()=>{
+ const source='const profile = '+JSON.stringify(profile,null,2)+';\n';
+ if(window.showSaveFilePicker){
+  try{
+   const handle=await window.showSaveFilePicker({suggestedName:'content.js'});
+   if(handle.name!=='content.js'){message.textContent='Choose docs/content.js to save the portfolio.';return}
+   const stream=await handle.createWritable();await stream.write(source);await stream.close();
+   message.textContent='Saved. Refresh the portfolio to review.';return;
+  }catch(error){if(error.name==='AbortError')return}
+ }
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([source],{type:'text/plain'}));link.download='content.js';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ message.textContent='Replace docs/content.js with your downloaded file.';
+};
+</script></html>

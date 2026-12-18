@@ -1,0 +1,15 @@
+# Local settings and dependencies
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+
+# Generated previews, exports and test output
+.frames/
+Motion-portfolio.html
+bhavya-portfolio.zip
+coverage/
