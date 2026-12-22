@@ -61,21 +61,31 @@ document.title = profile.name + ' | Product Owner at Oracle Health'
 document.querySelectorAll('[data-name]').forEach(node => node.textContent = profile.name)
 $('[data-initial]').textContent = Array.from(profile.name.trim())[0] || 'B'
 $('#intro').textContent = profile.intro
+$('#seeking').textContent = profile.seeking || ''
+$('#seeking').hidden = !profile.seeking
 $('#location').textContent = profile.location
 profile.about.forEach(text => create($('#bio'), 'p', text))
+for (const education of profile.education) {
+  const entry = create($('#credentials'), 'li')
+  const meta = create(entry, 'div', '', 'job-meta')
+  create(meta, 'span', education.institution, 'company')
+  create(meta, 'span', education.period, 'period')
+  create(entry, 'h4', education.qualification)
+}
 for (const item of profile.impact) {
   const stat = create($('.impact'), 'li')
   create(stat, 'strong', item.value)
   create(stat, 'span', item.label)
 }
 for (const job of profile.career) {
-  const entry = create($('#timeline'), 'li')
+  const entry = create($(job.internship ? '#internships' : '#timeline'), 'li')
   const meta = create(entry, 'div', '', 'job-meta')
   create(meta, 'span', job.company, 'company')
   create(meta, 'span', job.period, 'period')
   create(entry, 'h3', job.role)
   create(entry, 'p', job.summary)
 }
+$('#early-career').hidden = !$('#internships').children.length
 
 function theme(dark) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
@@ -130,6 +140,7 @@ function renderSkills(parent, skills, headingTag) {
 
 for (const project of profile.companyProjects) {
   const entry = create($('#company-projects'), 'details')
+  entry.open = Boolean(project.ownership)
   const row = create(entry, 'summary')
   create(row, 'strong', project.name)
   create(row, 'span', project.summary, 'purpose')
@@ -137,9 +148,17 @@ for (const project of profile.companyProjects) {
   const body = create(entry, 'div', '', 'project-body')
   create(body, 'p', project.detail)
   if (project.contributions?.length) {
-    create(body, 'h4', 'My contribution')
+    create(body, 'h4', project.ownership ? 'What I prioritised and why' : 'My contribution')
     const items = create(body, 'ul', '', 'contributions')
     for (const item of project.contributions) create(items, 'li', item)
+  }
+  if (project.leadership) {
+    create(body, 'h4', 'How I led release planning')
+    create(body, 'p', project.leadership)
+  }
+  if (project.measure) {
+    create(body, 'h4', 'How I’d measure success')
+    create(body, 'p', project.measure)
   }
   renderSkills(body, project.skills, 'h4')
 }

@@ -7,10 +7,10 @@ I started out writing software for clinicians. Today I’m a Product Owner at Or
 ## What’s inside
 
 - **How I think** shares three questions I ask about users, product priorities and evidence.
-- **Selected work** covers five Oracle projects, from recording group sessions to helping people catch mistakes while configuring clinical forms. Expand each entry to see my contributions and key skills.
+- **Selected work** opens with all five Oracle projects, starting with my Product Owner decisions for clinical forms at Oracle Health. My capstone and product concepts follow. Expand each project to see my contributions and skills.
 - **Sehat AI**, my BITSoM capstone, explores how women in rural India could ask sensitive health questions on a shared phone. Try the missed-call and kiosk options to compare privacy trade-offs. The case study explains the research, proposed release plan and measures for a pilot.
 - **Daily Discovery** and **Apply Assist** are interactive product concepts. One helps people find relevant opportunities. The other lets applicants review answers before filling repeated fields.
-- **About me** and **My career** trace my move from engineering to product ownership. Floating navigation keeps each section within reach.
+- **About me** and **My career** trace my move from engineering to product ownership. About me lists my BITSoM certificate and computer science degree. Expand Early experience in My career to see my internships.
 
 ## How the site works
 
@@ -43,7 +43,7 @@ You can also start the same server with `node tools/dev.mjs`. Open [the local po
 
 | File | What to edit |
 | --- | --- |
-| `docs/content.js` | Introduction, contact email, impact figures, biography, projects and career history |
+| `docs/content.js` | Introduction, contact email, impact figures, biography, education, projects and career history |
 | `docs/index.html` | Page structure, social links and résumé links |
 | `docs/style.css` | Layout, typography and colour themes |
 | `docs/app.js` | Navigation, project details, skills and interactive case studies |

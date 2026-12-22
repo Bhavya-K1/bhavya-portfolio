@@ -67,6 +67,7 @@ h1 span { color:var(--rose) }
 #about .social { column-gap:clamp(10px,1vw,16px); margin-top:10px; color:var(--rose) }
 #about .social a:hover { color:var(--ink) }
 em { font:italic 400 1.07em/1 var(--serif); color:var(--rose); letter-spacing:-.052em }
+.intro .seeking { margin-top:-12px; font-size:clamp(13px,.95vw,14px); font-weight:600; color:var(--rose) }
 .intro p { max-width:400px; font-size:clamp(15px,1.15vw,17px); line-height:1.65; font-weight:500; margin-bottom:24px; letter-spacing:-.008em; color:var(--muted) }
 .stage { position:relative; margin-top:0; width:88%; max-width:475.2px; justify-self:center }
 .art { position:relative; isolation:isolate }
@@ -102,18 +103,18 @@ aside h2 span { font:400 .78em var(--display); display:inline-block; margin-righ
 .work,#about,#career { padding-block:clamp(52px,5.6vw,84px) }
 h2,footer button { font:400 clamp(34px,3.25vw,48px)/1.1 var(--serif); letter-spacing:-.04em }
 .work-group { margin:36px 0 15px; font-size:12px; letter-spacing:.11em; color:var(--rose); text-transform:uppercase; font-weight:650 }
-#company-projects { border-top:1px solid var(--line) }
-#company-projects details { border-bottom:1px solid var(--line); scroll-margin-top:12px }
-#company-projects summary {
+.company-projects { border-top:1px solid var(--line) }
+.company-projects details { border-bottom:1px solid var(--line); scroll-margin-top:12px }
+.company-projects summary {
   display:grid; grid-template-columns:24% 1fr auto 18px; align-items:center; gap:2.3%;
   padding:17px 0; cursor:pointer; list-style:none; line-height:1.45;
 }
-#company-projects summary::-webkit-details-marker { display:none }
-#company-projects summary::after { content:""; width:14px; height:14px; color:var(--rose); background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat }
-#company-projects details[open] summary::after { background-size:100% 1.5px,0 0 }
-#company-projects strong { font-size:clamp(16px,1.19vw,18px); letter-spacing:-.015em; font-weight:600 }
-#company-projects summary:hover strong,#company-projects details[open] strong { color:var(--rose) }
-#company-projects .period { font-size:13px }
+.company-projects summary::-webkit-details-marker { display:none }
+.company-projects summary::after { content:""; width:14px; height:14px; color:var(--rose); background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat }
+.company-projects details[open] summary::after { background-size:100% 1.5px,0 0 }
+.company-projects strong { font-size:clamp(16px,1.19vw,18px); letter-spacing:-.015em; font-weight:600 }
+.company-projects summary:hover strong,.company-projects details[open] strong { color:var(--rose) }
+.company-projects .period { font-size:13px }
 .purpose { font-size:15px; color:var(--muted) }
 .project-body { margin:0 6% 26px 26.3%; font-size:15px; line-height:1.62; max-width:80ch }
 .project-body p { color:var(--ink) }
@@ -127,7 +128,7 @@ h2,footer button { font:400 clamp(34px,3.25vw,48px)/1.1 var(--serif); letter-spa
 article .skills li { background:var(--panel) }
 .skill-toggle { font-size:14px; font-weight:600; color:var(--rose); padding:10px 0 4px }
 .skill-toggle:hover { text-decoration:underline; text-underline-offset:4px }
-#company-projects + .work-group { margin-top:44px }
+.company-projects + .work-group { margin-top:44px }
 #projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.1vw,35px); margin-top:0 }
 .card { text-align:left; align-self:start }
 .card-art { position:relative; display:grid; place-items:center; aspect-ratio:1.28; background:linear-gradient(145deg,#ffffff3b,transparent),var(--tint); border-radius:20px; overflow:hidden; isolation:isolate; container-type:inline-size }
@@ -136,7 +137,7 @@ article .skills li { background:var(--panel) }
 .cursor { --tint:#eadcf0; --tone:#694b7c }
 .card-art>.icon { width:36px; height:36px; position:absolute; top:14px; right:14px; padding:10px; background:var(--paper); border-radius:50% }
 .card:hover .card-art>.icon { background:var(--ink); color:var(--paper) }
-.mock { width:67%; padding:6cqw; display:flex; flex-direction:column; align-items:flex-start; gap:2cqw; font-size:3.2cqw; background:#fffdf9; color:#302221; border-radius:5cqw; transform:rotate(-5deg) translateY(6%); box-shadow:0 4cqw 9cqw #4e2c2b22,inset 0 0 0 1px #ffffff; transition:transform .4s }
+.mock { width:67%; padding:6cqw; display:flex; flex-direction:column; align-items:flex-start; gap:2cqw; font-size:3.2cqw; background:#fffdf9; color:#302221; border-radius:5cqw; transform:rotate(-5deg) translateY(6%); box-shadow:0 4cqw 9cqw #4e2c2b22,inset 0 0 0 1px #ffffff; scale:.85; transition:transform .4s }
 .card:hover .mock { transform:rotate(0) translateY(1%) }
 .mock b { font-size:max(11px,4.35cqw); line-height:1.15; letter-spacing:-.055em }
 .mock .symbol { width:9cqw }
@@ -157,10 +158,14 @@ article .skills li { background:var(--panel) }
 .card > strong { font-size:clamp(17px,1.35vw,20px); letter-spacing:-.02em; line-height:1.25 }
 .brief { display:block; color:var(--muted); margin-top:6px; font-size:15px }
 #about,#career { display:grid; align-items:start }
-#about { grid-template-columns:max(252px,23%) minmax(0,1fr); column-gap:4%; border-top:1px solid var(--line) }
+#about,.education { grid-template-columns:max(252px,23%) minmax(0,1fr); column-gap:4%; border-top:1px solid var(--line) }
 #location { display:block; margin-top:14px; font-size:14px; font-weight:600; color:var(--muted) }
 #bio { font-size:clamp(16px,1.17vw,18px); line-height:1.68; letter-spacing:-.008em; max-width:96ch }
 #bio p+p { margin-top:1em }
+.education { display:grid; grid-column:1 / -1; margin-top:36px; padding-top:30px }
+.education h3 { font:400 clamp(24px,2vw,30px)/1.15 var(--serif); letter-spacing:-.025em }
+#credentials { display:grid; grid-template-columns:minmax(0,1fr); row-gap:28px; list-style:none; margin:0; padding:0 }
+#credentials h4 { margin:6px 0 0; font:600 clamp(16px,1.22vw,18px)/1.3 var(--display); letter-spacing:-.012em }
 
 /* Career */
 #career { grid-template-columns:max-content minmax(0,1fr); column-gap:clamp(32px,4vw,64px) }
@@ -176,6 +181,13 @@ article .skills li { background:var(--panel) }
 #timeline h3 { margin:6px 0 10px; font:600 clamp(19px,1.52vw,23px)/1.3 var(--display); letter-spacing:-.025em }
 #timeline li:not(:first-child) h3 { font-size:clamp(16px,1.22vw,18px); letter-spacing:-.012em }
 #timeline p { font-size:clamp(15px,1.09vw,17px); max-width:100ch; line-height:1.65 }
+#early-career { margin:26px 0 0 6px; border-top:1px solid var(--line) }
+#early-career summary { cursor:pointer; padding:14px 0; font-weight:600; font-size:14px; color:var(--rose) }
+#early-career summary::marker { font-size:.85em }
+#internships { margin:0; padding:0 0 0 20px; list-style:none; font-size:14px }
+#internships li+li { margin-top:15px; border-top:1px solid var(--line); padding-top:15px }
+#internships h3 { font-size:14px; font-weight:600 }
+#internships p { font-size:13px }
 footer .wrap { justify-content:space-between; padding-block:60px }
 footer button { gap:8px; min-height:44px; font-size:clamp(23px,2.45vw,39px); color:var(--rose) }
 footer button .icon { stroke-width:1.5; width:.88em; height:.88em }
@@ -215,14 +227,15 @@ article a { display:inline-block; color:var(--rose); text-decoration:underline; 
   .stage { margin-left:-6%; width:90.64% }
 }
 @media(min-width:691px) and (max-width:1080px) {
-  #about { grid-template-columns:240px minmax(0,1fr); column-gap:3% }
+  #about,.education { grid-template-columns:240px minmax(0,1fr); column-gap:3% }
   #about .social a { font-size:13px; gap:3px }
 }
 @media(max-width:960px) {
-  #company-projects summary { grid-template-columns:1fr auto 16px; gap:6px 16px }
-  #company-projects .purpose { grid-column:1 / 3; grid-row:2 }
-  #company-projects .period { grid-column:2; grid-row:1 }
-  #company-projects summary::after { grid-column:3; grid-row:1 }
+  #credentials { grid-template-columns:1fr; gap:20px }
+  .company-projects summary { grid-template-columns:1fr auto 16px; gap:6px 16px }
+  .company-projects .purpose { grid-column:1 / 3; grid-row:2 }
+  .company-projects .period { grid-column:2; grid-row:1 }
+  .company-projects summary::after { grid-column:3; grid-row:1 }
   .project-body { margin-left:0 }
 }
 @media(max-width:900px) {
@@ -279,9 +292,12 @@ article a { display:inline-block; color:var(--rose); text-decoration:underline; 
   .shortcut small { font-size:12px }
   .shortcut .icon { display:block }
   #projects,#about,#career { grid-template-columns:1fr; gap:34px }
+  .education { margin-top:0; padding-top:24px; grid-template-columns:1fr; gap:20px }
+  .education h3 { font-size:22px }
+  #credentials h4 { font-size:15px }
   #bio,#timeline p,.purpose,.project-body,.brief { font-size:14px }
-  #company-projects strong,.project-body h4 { font-size:15px }
-  .skills li,#company-projects .period { font-size:12px }
+  .company-projects strong,.project-body h4 { font-size:15px }
+  .skills li,.company-projects .period { font-size:12px }
   .skill-toggle { font-size:13px }
   .job-meta { font-size:12px }
   #timeline h3 { font-size:17px }
@@ -299,10 +315,10 @@ article a { display:inline-block; color:var(--rose); text-decoration:underline; 
   article h3,article:has(.choice) h3 { font-size:16px }
 }
 @media(max-width:540px) {
-  #company-projects summary { grid-template-columns:1fr 16px; gap:5px 10px }
-  #company-projects .period { grid-column:1; grid-row:2; font-size:12px }
-  #company-projects .purpose { grid-column:1 / -1; grid-row:3 }
-  #company-projects summary::after { grid-column:2 }
+  .company-projects summary { grid-template-columns:1fr 16px; gap:5px 10px }
+  .company-projects .period { grid-column:1; grid-row:2; font-size:12px }
+  .company-projects .purpose { grid-column:1 / -1; grid-row:3 }
+  .company-projects summary::after { grid-column:2 }
   .project-body { margin-right:0 }
 }
 @media(max-width:500px) {

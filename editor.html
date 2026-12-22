@@ -34,7 +34,7 @@ function field(parent,title,obj,key,rows=0){
 }
 function render(){
  main.replaceChildren();
- for(const [key,label] of Object.entries({name:'Name',location:'Location',email:'Contact email',intro:'Introduction'}))field(main,label,profile,key,key==='intro'?4:0);
+ for(const [key,label] of Object.entries({name:'Name',location:'Location',email:'Contact email',intro:'Introduction',seeking:'Looking for'}))field(main,label,profile,key,key==='intro'?4:0);
  for(const stat of profile.impact){
    const row=document.createElement('div');main.append(row)
    field(row,'Result',stat,'value');field(row,'What changed',stat,'label')
@@ -60,6 +60,10 @@ function render(){
    field(panel,'Project overview',project,'detail',4);
    field(panel,'My contribution · one bullet per line',project,'contributions',9);
    field(panel,'Key skills · one per line',project,'skills',6);
+   if (project.ownership) {
+     field(panel,'How I led release planning',project,'leadership',4);
+     field(panel,'How I’d measure success',project,'measure',4);
+   }
  }
  element(main,'h2','Capstone and personal projects');
  profile.projects.forEach((p,i)=>{
@@ -90,6 +94,10 @@ function render(){
    for(const [key,label] of Object.entries({role:'Role',company:'Employer',period:'Dates',summary:'What I worked on'})){
      field(section,label,job,key,key==='summary'?4:0);
    }
+   const group=element(section,'label','Group with internships ');
+   const toggle=element(group,'input');
+   toggle.type='checkbox';toggle.checked=Boolean(job.internship);toggle.style='display:inline;width:auto';
+   toggle.onchange=()=>{job.internship=toggle.checked;message.textContent='Unsaved changes'};
    element(section,'button','Remove role').onclick=()=>{
      if(confirm('Remove this role from the draft?')){profile.career.splice(i,1);render();message.textContent='Unsaved changes'}
    };
@@ -100,6 +108,14 @@ function render(){
    const panel=main.querySelectorAll('details')[profile.thinking.length+profile.companyProjects.length+profile.projects.length];
    panel.open=true;panel.querySelector('input').focus();message.textContent='Unsaved changes';
  };
+ element(main,'h2','Education');
+ for(const item of profile.education){
+   const group=element(main,'details');
+   element(group,'summary',item.institution);
+   field(group,'Institution',item,'institution');
+   field(group,'Qualification',item,'qualification',2);
+   field(group,'Dates',item,'period');
+ }
 }
 render();
 document.querySelector('#save').onclick=async()=>{

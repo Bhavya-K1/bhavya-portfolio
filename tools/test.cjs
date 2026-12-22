@@ -82,14 +82,19 @@ async function verify(){
   assert.equal(ids.length,new Set(ids).size)
   for(const [,path] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
     if(path.startsWith('#')) assert(ids.includes(path.slice(1)),path)
-    else if (path.startsWith('https:')) assert(['www.linkedin.com','github.com'].includes(new URL(path).hostname))
+    else if (path.startsWith('https:')) assert(['www.linkedin.com','github.com','bhavya-k1.github.io'].includes(new URL(path).hostname),path)
     else assert(fs.existsSync('docs/'+path),path)
   }
+  const og=[...html.matchAll(/<meta property="og:image" content="https:\/\/bhavya-k1\.github\.io\/bhavya-portfolio\/([^"]+)"/g)]
+  assert.equal(og.length,1)
+  assert(fs.existsSync('docs/'+og[0][1]))
+  assert(html.includes('name="twitter:card" content="summary_large_image"'))
   assert(!html.includes('caption') && !script('motion').includes('Move your cursor'))
   assert(html.includes('https://github.com/Bhavya-K1') && html.includes('https://www.linkedin.com/in/bhavya-ke/'))
   const resumeLinks = markup => [...markup.matchAll(/<a [^>]*href="Bhavya-Resume.pdf"[^>]*>.*?<\/a>/g)]
   const standalone=fs.existsSync('Motion-portfolio.html') ? fs.readFileSync('Motion-portfolio.html','utf8') : null
   for (const markup of [html,standalone].filter(Boolean)) {
+    assert.match(markup, />Oracle projects<\/h3>\s*<div id="company-projects"[^>]*><\/div>\s*<h3[^>]*>Capstone &amp; product concepts<\/h3>\s*<div id="projects">/)
     assert(!markup.includes('id="motion"'))
     assert.equal(resumeLinks(markup.split('id="about"')[0]).length,0)
     for(const block of [markup.split('id="about"')[1].split('</section>')[0], markup.split('<footer>')[1].split('</footer>')[0]]){
@@ -164,9 +169,22 @@ async function verify(){
   assert.equal(get('.impact').children.length,4)
   assert.equal(get('#bio').children.length,5)
   assert(get('#intro').textContent.includes('5+ years in healthcare technology'))
-  assert.equal(get('#timeline').children.length,roles.length)
+  assert.match(get('#intro').textContent,/Since October 2025.*Product Owner/)
+  assert.equal(get('#seeking').textContent,vm.runInContext('profile.seeking',context))
+  assert.equal(get('#credentials').children.length,2)
+  const [certificate,degree]=get('#credentials').children
+  assert.match(certificate.children[0].children[0].textContent,/BITSoM/)
+  assert.match(certificate.children[1].textContent,/Generative & Agentic AI/)
+  assert.match(degree.children[0].children[0].textContent,/Christ/)
+  assert.match(degree.children[1].textContent,/Computer Science and Engineering/)
+  assert.match(html,/<details id="early-career">/)
+  assert.equal(get('#early-career').hidden,false)
+  assert.equal(get('#timeline').children.length,3)
+  assert.equal(get('#internships').children.length,4)
+  const entries=[...get('#timeline').children,...get('#internships').children]
+  assert.equal(entries.length,roles.length)
   for (const [i,job] of roles.entries()) {
-    const [meta,role,body]=get('#timeline').children[i].children
+    const [meta,role,body]=entries[i].children
     assert.equal(meta.children[0].textContent,job.company)
     assert.equal(meta.children[1].textContent,job.period)
     assert.equal(role.textContent,job.role)
@@ -227,6 +245,7 @@ async function verify(){
   const companyProjects=vm.runInContext('profile.companyProjects',context)
   const rows=get('#company-projects').children
   assert.equal(rows.length,5)
+  assert(companyProjects[0].ownership && rows[0].open && rows.slice(1).every(el=>!el.open))
   for(const [index,project] of companyProjects.entries()){
     const row=rows[index]
     assert.equal(row.tag,'details')
@@ -235,10 +254,16 @@ async function verify(){
     assert.deepEqual(summary.children.map(el=>el.textContent),[project.name,project.summary,project.period])
     assert.equal(body.children[0].textContent,project.detail)
     assert.deepEqual(body.children[2].children.map(el=>el.textContent),Array.from(project.contributions))
+    if (project.ownership) {
+      assert.equal(body.children[3].textContent,'How I led release planning')
+      assert.equal(body.children[4].textContent,project.leadership)
+      assert.equal(body.children[5].textContent,'How I’d measure success')
+      assert.equal(body.children[6].textContent,project.measure)
+    }
     checkSkills(body.lastChild,project.skills)
     assert(row.children.every(node=>!node.innerHTML))
   }
-  console.log('Passed five text-only Oracle project summaries, dates and contributions.')
+  console.log('Passed featured Product Owner case, proposed measures, four engineering projects and skills.')
   assert.equal(get('#projects').children.length,3)
   const projects=vm.runInContext('profile.projects',context)
   for(const [i,card] of get('#projects').children.entries()){
@@ -297,9 +322,15 @@ async function testEditor(){
  assert(career>0)
  const role=nodes.main.children[career+1].children[1].lastChild
  role.value='Edited role';role.oninput()
+ const education=nodes.main.children.findIndex(el=>el.textContent==='Education')
+ assert(education>career)
+ const certificate=nodes.main.children[education+1].children[2].lastChild
+ certificate.value='Edited course';certificate.oninput()
  const name=nodes.main.children[0].lastChild;
  name.value='Sample';name.oninput();await nodes['#save'].onclick();
  assert.equal(vm.runInNewContext(saved+'profile.name'),'Sample');
+ assert.equal(vm.runInNewContext(saved+'profile.education[0].qualification'),'Edited course')
+ assert.equal(vm.runInNewContext(saved+'profile.career.filter(job=>job.internship).length'),4)
  assert.equal(vm.runInNewContext(saved+'profile.companyProjects[0].detail'),'Edited project')
  assert.equal(vm.runInNewContext(saved+'profile.companyProjects[0].skills.join(",")'),'TypeScript,React.js')
  assert.equal(vm.runInNewContext(saved+'profile.projects[0].period'),'Jan 2026 – Jun 2026')
