@@ -245,7 +245,7 @@ async function verify(){
   const companyProjects=vm.runInContext('profile.companyProjects',context)
   const rows=get('#company-projects').children
   assert.equal(rows.length,5)
-  assert(companyProjects[0].ownership && rows[0].open && rows.slice(1).every(el=>!el.open))
+  assert(companyProjects[0].ownership && rows.every(el=>!el.open))
   for(const [index,project] of companyProjects.entries()){
     const row=rows[index]
     assert.equal(row.tag,'details')

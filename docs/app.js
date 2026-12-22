@@ -140,7 +140,6 @@ function renderSkills(parent, skills, headingTag) {
 
 for (const project of profile.companyProjects) {
   const entry = create($('#company-projects'), 'details')
-  entry.open = Boolean(project.ownership)
   const row = create(entry, 'summary')
   create(row, 'strong', project.name)
   create(row, 'span', project.summary, 'purpose')
