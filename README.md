@@ -6,11 +6,9 @@ I started out writing software for clinicians. Today I’m a Product Owner at Or
 
 ## What’s inside
 
-- **How I think** shares three questions I ask about users, product priorities and evidence.
-- **Selected work** opens with all five Oracle projects, starting with my Product Owner decisions for clinical forms at Oracle Health. My capstone and product concepts follow. Expand each project to see my contributions and skills.
-- **Sehat AI**, my BITSoM capstone, explores how women in rural India could ask sensitive health questions on a shared phone. Try the missed-call and kiosk options to compare privacy trade-offs. The case study explains the research, proposed release plan and measures for a pilot.
-- **Daily Discovery** and **Apply Assist** are interactive product concepts. One helps people find relevant opportunities. The other lets applicants review answers before filling repeated fields.
-- **About me** and **My career** trace my move from engineering to product ownership. About me lists my BITSoM certificate and computer science degree. Expand Early experience in My career to see my internships.
+- **Selected work** covers my Oracle Health projects and Sehat AI, my BITSoM capstone.
+- **About me** shares my background and education.
+- **My career** traces my move from engineering to product ownership.
 
 ## How the site works
 
@@ -67,8 +65,8 @@ Only the optional render step requires macOS `sips` or ImageMagick on other plat
 
 ## GitHub Pages
 
+The live site is at [bhavya-k1.github.io/bhavya-portfolio](https://bhavya-k1.github.io/bhavya-portfolio/).
+
 GitHub Pages serves the `/docs` folder on `main`. Push updates to that folder to update the site. For a project site, keep asset links relative so they resolve under the repository path. The editor, preview GIF and rendering tools stay outside the site directory.
 
 The résumé and contact email are public. Check both before publishing changes.
-
-The [cursor-tracking hero walkthrough](https://abiemaxey.com/blog/cursor-tracking-hero) inspired the portrait interaction.
